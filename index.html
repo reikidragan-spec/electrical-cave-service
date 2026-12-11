@@ -449,6 +449,9 @@
                   <div class="amt" id="estTotalOut">$0</div>
                   <div class="note" id="estTotalNote">Starting estimate at the prices above — labor only. The free walkthrough sets the exact number before any work starts. If we supply the devices, add device cost + 25%.</div>
                 </div>
+                <p class="sub" style="margin-top:22px;">Quoted on the walkthrough — check anything else on the menu and it goes on your request:</p>
+                <div class="est-rows" id="quoteRows"></div>
+                <div class="note" id="quoteNote" style="color:#c8c8c8;font-size:.95rem;margin-top:12px;"></div>
               </div>
             </div>
             <div class="price-points">
@@ -794,7 +797,27 @@
           { name: "3-way switch", unit: "each", price: 140 },
           { name: "4-way switch", unit: "each", price: 175 },
           { name: "Motion / security light", unit: "each", price: 135 },
-          { name: "USB receptacle", unit: "each", price: 100 }
+          { name: "USB receptacle", unit: "each", price: 100 },
+          { name: "Holiday lighting install", unit: "per lin. ft.", price: 8 },
+          { name: "Troubleshooting & diagnostics", unit: "per hour", price: 90 }
+        ];
+        var QUOTE_SERVICES = [
+          "Wall plates",
+          "Light bulb swap (minimum 4 bulbs)",
+          "Custom LED strip lighting",
+          "Wireless remote for ceiling fan",
+          "Nightlight ring can lights",
+          "Night-light receptacle",
+          "Tamper-resistant receptacle swap",
+          "Cord covers along baseboards",
+          "New-parent package (night-light + tamper-resistant + cord covers)",
+          "LED retrofit can lights",
+          "Lighted vanity mirror",
+          "Landscape lighting",
+          "Large decorations & statues",
+          "Party & event lighting",
+          "Holiday lighting takedown",
+          "Drywall patching (if needed)"
         ];
         var estQty = EST_SERVICES.map(function () { return 0; });
         var estRowsEl = document.getElementById("estRows");
@@ -834,6 +857,36 @@
           estRowsEl.appendChild(row);
         });
         renderEst();
+
+        /* ---- quote-only lines: check to add them to the request ---- */
+        var quoteRowsEl = document.getElementById("quoteRows");
+        var quoteNote = document.getElementById("quoteNote");
+        var quotePicked = [];
+        function renderQuoteNote() {
+          quoteNote.textContent = quotePicked.length ? "Also quoted on your walkthrough: " + quotePicked.join("; ") + "." : "";
+        }
+        QUOTE_SERVICES.forEach(function (name) {
+          var row = document.createElement("label");
+          row.className = "est-row";
+          row.style.cursor = "pointer";
+          var label = document.createElement("div");
+          label.className = "est-name";
+          label.innerHTML = name + "<small>custom quote</small>";
+          var box = document.createElement("input");
+          box.type = "checkbox";
+          box.style.width = "22px";
+          box.style.height = "22px";
+          box.style.accentColor = "#db011c";
+          box.style.flex = "none";
+          box.setAttribute("aria-label", "Add to my request: " + name);
+          box.addEventListener("change", function () {
+            if (box.checked) { quotePicked.push(name); } else { quotePicked = quotePicked.filter(function (n) { return n !== name; }); }
+            renderQuoteNote();
+          });
+          row.appendChild(label);
+          row.appendChild(box);
+          quoteRowsEl.appendChild(row);
+        });
 
         /* ---- app form ---- */
         var fService = document.getElementById("fService");
