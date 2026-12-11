@@ -152,6 +152,13 @@
       .calc-lines { margin: 12px 0 0; padding: 0; list-style: none; font-size: .95rem; color: #c8c8c8; }
       .calc-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
       .calc-lines .mono { color: #f5f5f5; }
+      .est-rows { display: grid; gap: 10px; margin-top: 6px; }
+      .est-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid #333333; border-radius: 10px; padding: 10px 12px; }
+      .est-row .est-name { font-size: .97rem; line-height: 1.3; }
+      .est-row .est-name small { display: block; color: #c8c8c8; font-size: .82rem; }
+      .est-step { display: flex; align-items: center; gap: 8px; flex: none; }
+      .est-step button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #555555; background: #262626; color: #ffffff; font-size: 1.15rem; line-height: 1; cursor: pointer; }
+      .est-step output { min-width: 22px; text-align: center; font-family: "JetBrains Mono", monospace; font-weight: 700; }
       .price-points { display: grid; gap: 14px; }
       .ppoint { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
       .ppoint h3 { font-size: 1.2rem; margin-bottom: 6px; }
@@ -430,6 +437,15 @@
                     <li><span>First GFCI</span><span class="mono">$150</span></li>
                     <li><span>Each additional, same trip</span><span class="mono">$130</span></li>
                   </ul>
+                </div>
+              </div>
+              <div class="calc" aria-label="Estimator for fans, fixtures, and more">
+                <h3>Fans, fixtures &amp; more — estimator</h3>
+                <p class="sub">Not just outlets. Add up the rest of the menu at its starting prices — ceiling fans, light fixtures, chandeliers, switches, and more.</p>
+                <div class="est-rows" id="estRows"></div>
+                <div class="calc-total">
+                  <div class="amt" id="estTotalOut">$0</div>
+                  <div class="note" id="estTotalNote">Starting estimate at the prices above — labor only. The free walkthrough sets the exact number before any work starts. If we supply the devices, add device cost + 25%.</div>
                 </div>
               </div>
             </div>
@@ -761,6 +777,61 @@
         document.getElementById("gMinus").addEventListener("click", function () { if (gCount > 1) { gCount--; renderGfci(); } });
         document.getElementById("gPlus").addEventListener("click", function () { if (gCount < 200) { gCount++; renderGfci(); } });
         renderGfci();
+
+        /* ---- fans, fixtures & more estimator (starting prices from the rate card) ---- */
+        var EST_SERVICES = [
+          { name: "Ceiling fan install", unit: "each", price: 225 },
+          { name: "Light fixture swap", unit: "each", price: 100 },
+          { name: "Chandelier install & hanging", unit: "each", price: 200 },
+          { name: "Pendant light swap", unit: "each", price: 115 },
+          { name: "Vanity light swap", unit: "each", price: 115 },
+          { name: "Under-cabinet LED lighting", unit: "per run", price: 450 },
+          { name: "Dimmer / smart switch", unit: "each", price: 100 },
+          { name: "Timer switch", unit: "each", price: 115 },
+          { name: "Occupancy / vacancy sensor", unit: "each", price: 115 },
+          { name: "3-way switch", unit: "each", price: 140 },
+          { name: "4-way switch", unit: "each", price: 175 },
+          { name: "Motion / security light", unit: "each", price: 135 },
+          { name: "USB receptacle", unit: "each", price: 100 }
+        ];
+        var estQty = EST_SERVICES.map(function () { return 0; });
+        var estRowsEl = document.getElementById("estRows");
+        var estTotalOut = document.getElementById("estTotalOut");
+        function estTotal() {
+          var t = 0;
+          for (var i = 0; i < EST_SERVICES.length; i++) t += estQty[i] * EST_SERVICES[i].price;
+          return t;
+        }
+        function renderEst() { estTotalOut.textContent = money(estTotal()); }
+        EST_SERVICES.forEach(function (svc, i) {
+          var row = document.createElement("div");
+          row.className = "est-row";
+          var label = document.createElement("div");
+          label.className = "est-name";
+          label.innerHTML = svc.name + "<small>from " + money(svc.price) + " " + svc.unit + "</small>";
+          var step = document.createElement("div");
+          step.className = "est-step";
+          var minus = document.createElement("button");
+          minus.type = "button";
+          minus.textContent = "−";
+          minus.setAttribute("aria-label", "One fewer: " + svc.name);
+          var out = document.createElement("output");
+          out.textContent = "0";
+          out.setAttribute("aria-live", "polite");
+          var plus = document.createElement("button");
+          plus.type = "button";
+          plus.textContent = "+";
+          plus.setAttribute("aria-label", "One more: " + svc.name);
+          minus.addEventListener("click", function () { if (estQty[i] > 0) { estQty[i]--; out.textContent = estQty[i]; renderEst(); } });
+          plus.addEventListener("click", function () { if (estQty[i] < 50) { estQty[i]++; out.textContent = estQty[i]; renderEst(); } });
+          step.appendChild(minus);
+          step.appendChild(out);
+          step.appendChild(plus);
+          row.appendChild(label);
+          row.appendChild(step);
+          estRowsEl.appendChild(row);
+        });
+        renderEst();
 
         /* ---- app form ---- */
         var fService = document.getElementById("fService");
