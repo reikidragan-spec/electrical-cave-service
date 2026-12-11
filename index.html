@@ -39,6 +39,7 @@
         line-height: 1.55;
         -webkit-font-smoothing: antialiased;
       }
+      html, body { overflow-x: clip; }
       img { max-width: 100%; display: block; }
       a { color: var(--red-ink); }
       .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -78,6 +79,8 @@
       .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
       .btn.ghost:hover { border-color: var(--red); color: var(--red-ink); }
       .btn.small { padding: 8px 16px; min-height: 40px; font-size: .95rem; }
+      .topnav a.callbtn { background: var(--red); color: #ffffff; border-radius: 999px; padding: 8px 16px; font-weight: 700; white-space: nowrap; }
+      .topnav a.callbtn:hover { background: #b00118; color: #ffffff; }
       @media (max-width: 860px) {
         .topnav a:not(.keep) { display: none; }
         .brandmark img { height: 38px; }
@@ -272,6 +275,7 @@
           <a href="#about">About</a>
           <a href="#contact">Contact</a>
           <a class="keep" href="#app">Use the App</a>
+          <a class="keep callbtn" href="tel:+14406235270">Call (440) 623-5270</a>
         </nav>
       </div>
     </header>
@@ -287,6 +291,7 @@
             <p>Electrical Cave Service LLC is a residential electrical company in North Royalton, Ohio. We fix and install the electrical in your home — outlets, switches, lighting, and troubleshooting for 1–3 family homes.</p>
             <div class="hero-ctas">
               <a class="btn" href="#app">Request service in the app</a>
+              <a class="btn ghost" href="tel:+14406235270">Call (440) 623-5270</a>
               <a class="btn ghost" href="#rate-card">See the full rate card</a>
             </div>
             <div class="hero-facts">
@@ -671,7 +676,7 @@
             <p>Electrical Cave Service LLC — “Never a dark moment.”</p>
           </div>
           <p><strong>Dragan Milakara • Owner.</strong> Dragan has mastered the full NCCER electrical curriculum — all four levels — and is a certified NCCER instructor (ICTP), so the work in your home is held to the same standard he teaches. Field hours are Tuesday–Friday, roughly 10 a.m. to 6 p.m.</p>
-          <p>Reach the shop at <span class="mono">(440) 623-5270</span> or <span class="mono">DragansElectricalLLC@gmail.com</span>.</p>
+          <p>Reach the shop at <a class="mono" href="tel:+14406235270">(440) 623-5270</a> or <span class="mono">DragansElectricalLLC@gmail.com</span>.</p>
           <p>On licensing and permits, plainly: Ohio has no state license requirement for residential-only electrical work in one-, two-, and three-family homes — the Ohio Department of Commerce states that residential contractors are not required to be licensed in Ohio. The state board, OCILB, licenses commercial work, which we do not do. The Residential Code of Ohio (§102.10) exempts only a short list from approval: listed cord-and-plug temporary decorative lighting; reinstallation of attachment plug receptacles, but not the outlets thereof; replacement of a branch-circuit overcurrent device of the same required capacity and type in the same location; wiring and devices operating at less than 25 volts and not capable of supplying more than 50 watts; and minor repair work, including the replacement of lamps. There is no blanket like-for-like exemption — new circuits, panel replacement, and service changes require a permit. Local permit rules apply and are confirmed per job with the North Royalton Building Division. North Royalton also requires city contractor registration (Codified Ordinances Ch. 1444) backed by $1,000,000 of public insurance. Our general liability insurance is active (ERGO NEXT, $1,000,000); our city registration is in process, and until it is approved we do not claim to be registered.</p>
         </div>
       </section>
@@ -700,7 +705,7 @@
                 </div>
                 <div>
                   <dt>Call or text</dt>
-                  <dd><span class="mono">(440) 623-5270</span></dd>
+                  <dd><a class="mono" href="tel:+14406235270">(440) 623-5270</a></dd>
                 </div>
                 <div>
                   <dt>Email the shop</dt>
