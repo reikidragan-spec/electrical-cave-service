@@ -392,7 +392,6 @@
                   <li><span>First receptacle</span><span class="mono">$100</span></li>
                   <li><span>2nd–4th receptacle</span><span class="mono">$85 each</span></li>
                   <li><span>5th and up</span><span class="mono">$50 each</span></li>
-                  <li><span>Brecksville Squares members</span><span class="mono">25% off this total</span></li>
                 </ul>
               </div>
             </div>
@@ -405,11 +404,6 @@
                 <h3>The rate card</h3>
                 <p>GFCI: first $150, each additional on the same trip $130. Ceiling fan from $225. Under-cabinet LED from $450. Fixture swap from $100. USB receptacle from $100. Dimmer or smart switch from $100. Occupancy/vacancy sensor or timer switch from $115. Everything else is project work at $90/hr with a $90 minimum — quoted for the job before we start.</p>
               </div>
-              <div class="ppoint">
-                <h3>Brecksville Squares: 25% off</h3>
-                <p>Brecksville Squares members take 25% off the quoted total — applied after the tiered pricing, automatically. It's a public discount, not a negotiation.</p>
-              </div>
-              
             </div>
           </div>
         </div>
@@ -630,7 +624,7 @@
         function renderCalc() {
           countOut.innerHTML = count + " <small>" + (count === 1 ? "outlet" : "outlets") + "</small>";
           totalOut.textContent = money(receptacleTotal(count));
-          totalNote.textContent = receptacleBreakdown(count) + " = " + money(receptacleTotal(count)) + " — labor only. If we supply the devices, add device cost + 25%. Brecksville Squares members: 25% off this total.";
+          totalNote.textContent = receptacleBreakdown(count) + " = " + money(receptacleTotal(count)) + " — labor only. If we supply the devices, add device cost + 25%.";
           calcLines.style.display = "";
         }
         document.getElementById("minus").addEventListener("click", function () { if (count > 1) { count--; renderCalc(); syncApp(); } });
