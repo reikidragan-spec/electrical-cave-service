@@ -82,10 +82,10 @@
       .topnav a.callbtn { background: var(--red); color: #ffffff; border-radius: 999px; padding: 8px 16px; font-weight: 700; white-space: nowrap; }
       .topnav a.callbtn:hover { background: #b00118; color: #ffffff; }
       @media (max-width: 860px) {
-        .topnav a:not(.keep) { display: none; }
+        .topnav { order: 3; flex: 1 1 100%; margin-left: 0; }
         .brandmark img { height: 38px; }
-        .topbar-in { gap: 8px; }
-        .topnav a { padding: 8px 4px; }
+        .topbar-in { gap: 8px; flex-wrap: wrap; }
+        .topnav a { padding: 10px 8px; }
       }
 
       /* ---------- hero (black band, real logo, dragon mark) ---------- */
