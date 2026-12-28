@@ -278,6 +278,7 @@
       .faq { display: grid; gap: 14px; max-width: 820px; }
       .faq .ppoint h3 { text-transform: none; letter-spacing: 0; font-family: "Barlow", sans-serif; font-size: 1.08rem; font-weight: 700; }
     </style>
+    <link rel="stylesheet" href="checkout.css" />
   </head>
   <body>
     <header class="topbar">
@@ -291,6 +292,7 @@
           <a href="index.html#rate-card">Rate Card</a>
           <a href="index.html#about">About</a>
           <a href="index.html#contact">Contact</a>
+          <a class="keep" href="index.html#shop">Shop</a>
           <a class="keep" href="for-electricians.html">For Electricians</a>
           <a class="keep" href="homeowner-book.html">Homeowner Book</a>
           <a class="keep" href="safety-check-gift.html">Safety Check Gift</a>
@@ -311,10 +313,9 @@
           </div>
           <div>
             <p><strong>Never a Dark Moment — The Homeowner's Electrical Book</strong> is the book that should have come with the house. It's written by a working residential electrician — Dragan Milakara, owner of Electrical Cave Service — in plain language, with no scare tactics and no filler. Part guide, part fill-in record book: the safety rules that actually matter, a written memory for your house's electrical system, the troubleshooting checklist to work <em>before</em> you pay for a service call, a first-month walk-through for new homeowners, and one electrician's real prices, printed where you can check any quote against them.</p>
-            <p class="pack-price">$25 <small>· one payment · instant download · PDF + editable Word file</small></p>
-            <!-- STRIPE PAYMENT LINK: replace the href "#PAYMENT-LINK-PENDING" below with the live Stripe payment link URL when it is created. Do not change anything else in this anchor. -->
-            <p><a class="btn" href="#PAYMENT-LINK-PENDING">Get the book — $25</a></p>
-            <p style="color:var(--muted);font-size:.95rem;">Download it, print Chapter 2, and give your house the record it should have had all along.</p>
+            <p class="pack-price">$25 <small>Zelle · $27 card · PDF + editable Word file</small></p>
+            <p><a class="btn" href="#checkout">Choose how to pay</a></p>
+            <p style="color:var(--muted);font-size:.95rem;">Zelle is $25, and the shop keeps all of it. Card checkout is $27 so the processing fee is covered. Print Chapter 2 and give the house the record it should have had all along.</p>
           </div>
         </div>
       </section>
@@ -382,8 +383,45 @@
             <div class="ppoint"><h3>A record instead of a guess</h3><p>The book turns the unknowns into a written record and a short checklist, so you spend money on electrical work when it's real work — and not a dollar before.</p></div>
             <div class="ppoint"><h3>No scare tactics</h3><p>No client stories, no filler. The safety rules, the record pages, the checklist, and the prices — written by the electrician who does the work.</p></div>
           </div>
-          <!-- STRIPE PAYMENT LINK: replace the href "#PAYMENT-LINK-PENDING" below with the live Stripe payment link URL when it is created. Do not change anything else in this anchor. -->
-          <p style="margin-top:26px;"><a class="btn" href="#PAYMENT-LINK-PENDING">Get the book — $25</a></p>
+        </div>
+      </section>
+
+      <!-- CHECKOUT -->
+      <section id="checkout" style="padding-top:0;">
+        <div class="wrap">
+          <div class="checkout" aria-label="Pay for Never a Dark Moment, the homeowner's electrical book">
+            <h3>Never a Dark Moment — The Homeowner's Electrical Book</h3>
+            <p class="sub">Six chapters, sixteen pages. A PDF to read or print, and an editable Word file. Chapter 2 is the record that stays with the house.</p>
+            <div class="checkout-prices">
+              <div>
+                <span class="amt">$25</span>
+                <span class="amt-note">Zelle · 0% fee · shop keeps $25</span>
+              </div>
+              <div>
+                <span class="amt">$27</span>
+                <span class="amt-note">Card · fee covered</span>
+              </div>
+            </div>
+            <div class="pay-grid">
+              <article class="pay-opt" id="zelle">
+                <p class="pay-kicker">Option A — Pay via Zelle</p>
+                <h3>Zelle — $25, 0% fee</h3>
+                <p>Send <strong>$25</strong> with Zelle to either of these. In the memo, put <strong>your email</strong> and <strong>Never a Dark Moment — The Homeowner's Electrical Book</strong>.</p>
+                <p class="zelle-to">DragansElectricalLLC<wbr>@gmail.com</p>
+                <p class="zelle-or">or</p>
+                <p class="zelle-to">(440) 623-5270</p>
+                <p>The download goes out by email once that payment shows up. Use the button so the request already names the book.</p>
+                <a class="btn" href="mailto:DragansElectricalLLC@gmail.com?subject=Download%20request%3A%20Never%20a%20Dark%20Moment&amp;body=Hi%20Dragan%2C%0A%0AI%20sent%20%2425%20by%20Zelle%20for%20Never%20a%20Dark%20Moment%20%E2%80%94%20The%20Homeowner%27s%20Electrical%20Book.%0A%0AThe%20email%20on%20my%20Zelle%20payment%3A%20%0ASend%20the%20download%20to%3A%20%0A%0AThank%20you.">Email confirmation / request download</a>
+              </article>
+              <article class="pay-opt">
+                <p class="pay-kicker">Option B — Instant card checkout</p>
+                <h3>Card — $27</h3>
+                <p>Pay by card with a Stripe Payment Link. $27 covers the card fee, so the shop still keeps the $25 price of the book.</p>
+                <a class="btn checkout-card is-soon" href="#zelle" data-stripe-product="homeownerBook" data-fallback="#zelle" data-live-label="Pay $27 by card" data-soon-label="Card Checkout (Coming Soon — Use Zelle Above)">Card Checkout (Coming Soon — Use Zelle Above)</a>
+                <p class="pay-fine">This button opens card checkout once it's turned on. Until then it stays on this page — use Zelle above.</p>
+              </article>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -400,7 +438,7 @@
             <div class="ppoint"><h3>Are the prices real?</h3><p>Yes. Chapter 6 prints Electrical Cave Service's current public prices, including the tiered receptacle pricing and both packages. Prices may change in later editions; the structure — what drives a price up or down — stays true regardless.</p></div>
             <div class="ppoint"><h3>I just bought a house. Where do I start?</h3><p>Chapter 5, the New Homeowner Packet — one walk-through lap of the house — and then Chapter 2, where everything you found gets written down.</p></div>
             <div class="ppoint"><h3>Is this local to Ohio?</h3><p>The safety guidance, checklists, and record pages apply to any home. The prices in Chapter 6 are one Ohio residential electrician's rate card — a fair reference point anywhere, and the exact prices if you're in his service area.</p></div>
-            <div class="ppoint"><h3>How much does it cost?</h3><p>$25 — one payment, yours to keep, and it stays with the house when you sell.</p></div>
+            <div class="ppoint"><h3>How much does it cost?</h3><p>$25 by Zelle. Zelle takes no fee, so the shop keeps $25. Card checkout is $27, which covers the card fee. One payment, yours to keep, and it stays with the house when you sell.</p></div>
           </div>
           <p style="color:var(--muted);font-size:.93rem;margin-top:26px;">Written by Dragan Milakara, owner of Electrical Cave Service — residential electrical service. "Never a dark moment."</p>
         </div>
@@ -417,5 +455,6 @@
         <span class="tag">Never a dark moment.</span>
       </div>
     </footer>
+    <script src="checkout.js"></script>
   </body>
 </html>

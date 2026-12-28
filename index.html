@@ -122,6 +122,12 @@
       .svc .glyph { width: 42px; height: 42px; color: var(--red); margin-bottom: 14px; }
       .svc p { color: var(--muted); margin: 8px 0 0; font-size: .98rem; }
       .svc .tag { display: inline-block; margin-top: 14px; font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--red); }
+      #shop { scroll-margin-top: 140px; }
+      @media (max-width: 860px) { #shop { scroll-margin-top: 260px; } }
+      #shop .svc { display: flex; flex-direction: column; }
+      .shop-cta { margin: 16px 0 0; }
+      #shop .shop-cta { margin-top: auto; padding-top: 16px; }
+      .shop-note { color: var(--muted); margin: 22px 0 0; max-width: 68ch; font-size: .98rem; }
 
       /* ---------- how a job goes ---------- */
       .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -267,6 +273,8 @@
       footer b { color: #f5f5f5; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: 1.05rem; }
       footer .tag { color: var(--red); font-weight: 700; }
       footer img { height: 34px; width: auto; }
+      footer a { color: #f5f5f5; font-weight: 700; text-decoration: none; }
+      footer a:hover { color: #ffffff; }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
   </head>
@@ -281,7 +289,8 @@
           <a href="#pricing">Pricing</a>
           <a href="#rate-card">Rate Card</a>
           <a href="#about">About</a>
-        <a href="for-electricians.html">For Electricians</a>
+          <a class="keep" href="#shop">Shop</a>
+          <a href="for-electricians.html">For Electricians</a>
           <a class="keep" href="homeowner-book.html">Homeowner Book</a>
           <a class="keep" href="safety-check-gift.html">Safety Check Gift</a>
           <a class="keep" href="stickers.html">Stickers</a>
@@ -430,6 +439,38 @@
             <div class="step"><span class="n">02</span><h3>Straight price</h3><p>You get an estimate back from your photos — labor priced from the published rate card, set before we start. No dispatch fee for showing up.</p></div>
             <div class="step"><span class="n">03</span><h3>The work</h3><p>We do it clean, explain it while we go, and show you the old part and the new one.</p></div>
           </div>
+        </div>
+      </section>
+
+      <!-- SHOP & DIGITAL GUIDES -->
+      <section id="shop">
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule"></div>
+            <h2>Shop &amp; Digital Guides</h2>
+            <p>The house call comes first. These are the paper side of the same shop — the paperwork a solo electrician can put their name on, the book a homeowner can keep with the panel, and printable sticker sheets for the labels a house should already have.</p>
+          </div>
+          <div class="svc-grid">
+            <article class="svc">
+              <h3>The Paper Half</h3>
+              <p>Paperwork Pack for Solo Electricians. Invoice, estimate, price menu, and the customer texts — PDF and editable Word, ready for your business name.</p>
+              <span class="tag">$30 Zelle · $32 card</span>
+              <p class="shop-cta"><a class="btn small" href="for-electricians.html">Open the paperwork pack</a></p>
+            </article>
+            <article class="svc">
+              <h3>Never a Dark Moment</h3>
+              <p>The Homeowner's Electrical Book. Safety, a fill-in record for the panel, the checklist before a service call, and one electrician's real prices.</p>
+              <span class="tag">$25 Zelle · $27 card</span>
+              <p class="shop-cta"><a class="btn small" href="homeowner-book.html">Open the homeowner book</a></p>
+            </article>
+            <article class="svc">
+              <h3>Panel &amp; Safety Stickers</h3>
+              <p>Printable electrical panel and safety sticker sheets. GFCI, panel, nursery, and a fillable circuit directory — print them at home and stick them where they belong.</p>
+              <span class="tag">Sheets $2 · Bundle $15</span>
+              <p class="shop-cta"><a class="btn small" href="stickers.html">Open the sticker sheets</a></p>
+            </article>
+          </div>
+          <p class="shop-note">Zelle is the listed price — no fee taken out of the shop. Card checkout, on the book and the paperwork pack, is a couple of dollars more so the processing fee is covered. Residential service in North Royalton and the surrounding towns is still the work.</p>
         </div>
       </section>
 
@@ -727,7 +768,7 @@
           <div class="contact-layout">
             <div>
               <h3>Where we work</h3>
-              <p style="color:var(--muted);margin:8px 0 0;">Based in North Royalton, Ohio, serving the surrounding suburbs — including the nearby higher-end residential areas listed below, where most of our small residential jobs (outlets, switches, lighting, troubleshooting) happen. Local permit rules apply and are confirmed per job with the North Royalton Building Division. Don't see your town? Ask — if we can't get to you, we'll tell you straight.</p>
+              <p style="color:var(--muted);margin:8px 0 0;">Based in North Royalton, Ohio, serving North Royalton and surrounding Greater Cleveland communities, where most of our small residential jobs (outlets, switches, lighting, troubleshooting) happen. Local permit rules apply and are confirmed per job with the North Royalton Building Division. Don't see your town? Ask — if we can't get to you, we'll tell you straight.</p>
               <div class="areas">
                 <span>North Royalton</span><span>Strongsville</span><span>Brunswick</span><span>Parma</span><span>Medina</span><span>Brecksville</span><span>Broadview Heights</span><span>Middleburg Heights</span><span>Hinckley</span><span>Richfield</span><span>Independence</span><span>Seven Hills</span><span>Valley View</span><span>Sagamore Hills</span><span>Boston Heights</span><span>Bath</span><span>Fairlawn</span><span>Copley</span><span>Hudson</span><span>Twinsburg</span><span>Macedonia</span><span>Solon</span><span>Westlake</span><span>Bay Village</span><span>Avon</span><span>Avon Lake</span><span>Chagrin Falls</span><span>Moreland Hills</span><span>Pepper Pike</span><span>Gates Mills</span><span>Hunting Valley</span><span>Sharon Township</span><span>Granger Township</span><span>Medina Township</span><span>Wadsworth</span>
               </div>
@@ -760,6 +801,9 @@
         <b>Electrical Cave Service LLC</b>
         <span>North Royalton, Ohio</span>
         <span>Residential electrical service</span>
+        <span><a href="for-electricians.html">Paperwork pack</a></span>
+        <span><a href="homeowner-book.html">Homeowner book</a></span>
+        <span><a href="stickers.html">Sticker sheets</a></span>
         <span>Dragan Milakara • Owner</span>
         <span class="tag">Never a dark moment.</span>
       </div>
