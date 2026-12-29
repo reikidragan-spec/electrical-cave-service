@@ -5,14 +5,14 @@
    Buy Now button on this page as a "Checkout Opening Soon" placeholder.
    It does not open a dead or invented link.
 
-   paperworkPack — The Paper Half, $32
-   homeownerBook — Never a Dark Moment, $27
+   paperworkPack — The Paper Half, $30
+   homeownerBook — Never a Dark Moment, $25
    kidsBook — Always a Bright Time!, $5
 */
 var STRIPE_LINKS = {
-  paperworkPack: "",
-  homeownerBook: "",
-  kidsBook: ""
+  paperworkPack: "https://buy.stripe.com/9B63cu5TA8G51QQ1iTao800",
+  homeownerBook: "https://buy.stripe.com/cNicN4bdU09z3YY3r1ao801",
+  kidsBook: "https://buy.stripe.com/dRmbJ03Lsg8x9jie5Fao80k"
 };
 
 (function () {
