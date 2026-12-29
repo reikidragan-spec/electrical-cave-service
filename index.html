@@ -122,6 +122,11 @@
       .svc .glyph { width: 42px; height: 42px; color: var(--red); margin-bottom: 14px; }
       .svc p { color: var(--muted); margin: 8px 0 0; font-size: .98rem; }
       .svc .tag { display: inline-block; margin-top: 14px; font-size: .82rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--red); }
+      #shop .svc-grid { grid-template-columns: repeat(2, 1fr); }
+      @media (max-width: 560px) { #shop .svc-grid { grid-template-columns: 1fr; } }
+      .shop-thumb { width: min(220px, 100%); height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); margin-bottom: 14px; }
+      #kids-shop { scroll-margin-top: 140px; }
+      @media (max-width: 860px) { #kids-shop { scroll-margin-top: 260px; } }
       #shop { scroll-margin-top: 140px; }
       @media (max-width: 860px) { #shop { scroll-margin-top: 260px; } }
       #shop .svc { display: flex; flex-direction: column; }
@@ -448,7 +453,7 @@
           <div class="sec-head">
             <div class="rule"></div>
             <h2>Shop &amp; Digital Guides</h2>
-            <p>The house call comes first. These are the paper side of the same shop — the paperwork a solo electrician can put their name on, the book a homeowner can keep with the panel, and printable sticker sheets for the labels a house should already have.</p>
+            <p>The house call comes first. These are the paper side of the same shop — the paperwork a solo electrician can put their name on, the book a homeowner can keep with the panel, printable sticker sheets for the labels a house should already have, and a picture book that teaches little kids one safety lesson at a time.</p>
           </div>
           <div class="svc-grid">
             <article class="svc">
@@ -469,8 +474,15 @@
               <span class="tag">Sheets $2 · Bundle $15</span>
               <p class="shop-cta"><a class="btn small" href="stickers.html">Open the sticker sheets</a></p>
             </article>
+            <article class="svc" id="kids-shop">
+              <img class="shop-thumb" src="images/book/book-cover.jpg" alt="Always a Bright Time! A Kids' Electrical Safety Book" />
+              <h3>Always a Bright Time!</h3>
+              <p>Meet Red, a friendly dragon who teaches kids one way to stay safe around electricity in every room. Made by a real electrician.</p>
+              <span class="tag">$5</span>
+              <p class="shop-cta"><a class="btn small" href="kids-book.html">Open the kids' book</a></p>
+            </article>
           </div>
-          <p class="shop-note">The paperwork pack is $32. The homeowner book is $27. Both are paid by card. Residential service in North Royalton and the surrounding towns is still the work.</p>
+          <p class="shop-note">The paperwork pack is $32. The homeowner book is $27. The kids' book is $5. All three are paid by card. Residential service in North Royalton and the surrounding towns is still the work.</p>
         </div>
       </section>
 
@@ -804,6 +816,7 @@
         <span><a href="for-electricians.html">Paperwork pack</a></span>
         <span><a href="homeowner-book.html">Homeowner book</a></span>
         <span><a href="stickers.html">Sticker sheets</a></span>
+        <span><a href="kids-book.html">Kids' book</a></span>
         <span>Dragan Milakara • Owner</span>
         <span class="tag">Never a dark moment.</span>
       </div>

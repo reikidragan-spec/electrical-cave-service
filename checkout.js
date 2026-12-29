@@ -7,10 +7,12 @@
 
    paperworkPack — The Paper Half, $32
    homeownerBook — Never a Dark Moment, $27
+   kidsBook — Always a Bright Time!, $5
 */
 var STRIPE_LINKS = {
   paperworkPack: "",
-  homeownerBook: ""
+  homeownerBook: "",
+  kidsBook: ""
 };
 
 (function () {
