@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#111111" />
+    <title>Instant Quote and Booking | Electrical Cave Service</title>
+    <meta name="description" content="Get an instant estimate from Electrical Cave Service using the published rate card, then send a booking request by email or text. The final price is confirmed on site." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #d9d9d9;
+        --panel: #f5f5f5;
+        --black: #111111;
+        --ink: #1a1a1a;
+        --muted: #464646;
+        --line: #a9a9a9;
+        --red: #db011c;
+        --red-deep: #a80015;
+        --red-ink: #db011c;
+        --shadow: 0 18px 44px rgba(17,17,17,.18);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Barlow", system-ui, sans-serif;
+        font-size: 17px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      html, body { overflow-x: clip; }
+      img { max-width: 100%; display: block; }
+      a { color: var(--red-ink); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+      h1, h2, h3 { font-family: "Barlow Condensed", "Barlow", sans-serif; text-transform: uppercase; letter-spacing: .01em; line-height: 1.02; margin: 0; }
+      h1 { font-size: clamp(2.1rem, 6vw, 3.2rem); font-weight: 700; }
+      h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); font-weight: 700; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+      section { padding: 36px 0 12px; }
+      .sec-head { max-width: 720px; margin-bottom: 22px; }
+      .sec-head p { color: var(--muted); margin: 12px 0 0; font-size: 1.06rem; }
+      .rule { height: 4px; width: 64px; background: var(--red); margin-bottom: 18px; }
+      :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+      [hidden] { display: none !important; }
+
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: var(--black);
+        border-bottom: 3px solid var(--red);
+      }
+      .topbar-in { display: flex; align-items: center; gap: 18px; min-height: 64px; padding-top: 6px; padding-bottom: 6px; }
+      .brandmark { display: inline-flex; align-items: center; text-decoration: none; }
+      .brandmark img { height: 46px; width: auto; }
+      .topnav { display: flex; gap: 4px; margin-left: auto; flex-wrap: wrap; }
+      .topnav a {
+        color: #d9d9d9; text-decoration: none; font-weight: 600; font-size: .95rem;
+        padding: 8px 10px; min-height: 36px; display: inline-flex; align-items: center;
+      }
+      .topnav a:hover { color: #ffffff; }
+      .topnav a.keep { color: #ffffff; font-weight: 700; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        background: var(--red); color: #fff; border: 0; border-radius: 6px;
+        font-family: "Barlow", sans-serif; font-weight: 700; font-size: 1rem;
+        padding: 12px 22px; min-height: 48px; cursor: pointer; text-decoration: none;
+      }
+      .btn:hover { background: var(--red-deep); color: #fff; }
+      .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--ink); }
+      .btn.ghost:hover { border-color: var(--red); color: var(--red-ink); }
+      .btn[aria-disabled="true"] { opacity: .55; }
+      .topnav a.callbtn { background: var(--red); color: #ffffff; border-radius: 999px; padding: 8px 16px; font-weight: 700; white-space: nowrap; }
+      .topnav a.callbtn:hover { background: #b00118; color: #ffffff; }
+      @media (max-width: 860px) {
+        .topnav { order: 3; flex: 1 1 100%; margin-left: 0; }
+        .brandmark img { height: 38px; }
+        .topbar-in { gap: 8px; flex-wrap: wrap; }
+        .topnav a { padding: 10px 8px; }
+      }
+
+      .quote-layout { display: grid; gap: 18px; }
+      .estimate-card { order: -1; }
+      @media (min-width: 900px) {
+        .quote-layout { grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr); align-items: start; }
+        .estimate-card { position: sticky; top: 120px; order: 0; }
+      }
+      .estimate-bar {
+        position: sticky; bottom: 0; z-index: 30;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        background: var(--black); color: #fff; border-top: 3px solid var(--red);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      }
+      .estimate-bar strong { font-family: "JetBrains Mono", monospace; font-size: 1rem; }
+      .estimate-bar a { color: #fff; font-weight: 700; }
+      @media (min-width: 900px) { .estimate-bar { display: none; } }
+      @media (max-width: 899px) { body { padding-bottom: 72px; } #booking { scroll-margin-top: 220px; } }
+      .quote-group {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        border-radius: 10px;
+        padding: 14px 14px 8px;
+        margin: 0 0 14px;
+      }
+      .quote-group legend {
+        font-family: "Barlow Condensed", sans-serif;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: .04em;
+        padding: 0 6px;
+      }
+      .quote-item { border-top: 1px dotted var(--line); padding: 10px 0; }
+      .quote-item:first-of-type { border-top: 0; }
+      .quote-item-top { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+      .quote-check { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; min-height: 44px; }
+      .quote-check input { width: 22px; height: 22px; margin-top: 3px; accent-color: var(--red); flex: none; }
+      .quote-check strong { display: block; }
+      .quote-check small { display: block; color: var(--muted); font-size: .9rem; }
+      .quote-qty { display: flex; align-items: center; gap: 6px; flex: none; }
+      .quote-qty button {
+        width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--line);
+        background: #fff; color: var(--ink); font-size: 1.3rem; cursor: pointer;
+      }
+      .quote-qty output { min-width: 28px; text-align: center; font-family: "JetBrains Mono", monospace; font-weight: 700; }
+      .quote-unit { color: var(--muted); font-size: .82rem; }
+      .quote-addon, .quote-inline-note { display: block; margin: 8px 0 0 32px; color: var(--muted); font-size: .92rem; }
+      .quote-addon input { width: 20px; height: 20px; accent-color: var(--red); vertical-align: middle; }
+      @media (max-width: 640px) {
+        .quote-item-top { flex-direction: column; }
+        .quote-qty { margin-left: 32px; }
+      }
+
+      .estimate-card {
+        background: var(--black);
+        color: #f5f5f5;
+        border-radius: 12px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+      .estimate-card h2 { color: #fff; }
+      .estimate-card .amt {
+        font-family: "JetBrains Mono", monospace;
+        font-size: clamp(1.5rem, 4vw, 2rem);
+        font-weight: 700;
+        margin: 10px 0 8px;
+      }
+      .estimate-card ul { list-style: none; margin: 12px 0 0; padding: 0; }
+      .estimate-card li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid #333; font-size: .95rem; }
+      .estimate-card .note { color: #c8c8c8; font-size: .92rem; margin: 12px 0 0; }
+      #safetyPay { margin-top: 16px; }
+      #safetyPay p { color: #c8c8c8; margin: 0 0 10px; font-size: .92rem; }
+
+      .book-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin: 8px 0 40px; }
+      .book-grid { display: grid; gap: 14px; }
+      @media (min-width: 720px) { .book-grid { grid-template-columns: 1fr 1fr; } }
+      .book-card label { display: grid; gap: 6px; font-weight: 700; font-size: .95rem; }
+      .book-card input, .book-card select, .book-card textarea {
+        width: 100%;
+        min-height: 48px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        font: inherit;
+        color: var(--ink);
+        background: #fff;
+      }
+      .book-card textarea { min-height: 110px; resize: vertical; }
+      .full { grid-column: 1 / -1; }
+      .send-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+      .form-msg { margin: 12px 0 0; font-weight: 600; }
+      .form-msg.err { color: var(--red-ink); }
+      .form-msg.ok { color: #1a1a1a; }
+      .fine { color: var(--muted); font-size: .92rem; margin: 12px 0 0; }
+
+      footer { background: var(--black); border-top: 3px solid var(--red); padding: 30px 0 40px; color: #c8c8c8; font-size: .93rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; }
+      footer b { color: #f5f5f5; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: 1.05rem; }
+      footer .tag { color: var(--red); font-weight: 700; }
+      footer img { height: 34px; width: auto; }
+      footer a { color: #f5f5f5; font-weight: 700; text-decoration: none; }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brandmark" href="index.html" aria-label="Electrical Cave Service — home">
+          <img src="logo-electrical-cave-service.png" alt="Electrical Cave Service LLC — Never a dark moment" />
+        </a>
+        <nav class="topnav" aria-label="Site">
+          <a href="index.html#services">Services</a>
+          <a class="keep" href="quote.html" aria-current="page">Quote</a>
+          <a href="index.html#pricing">Pricing</a>
+          <a href="index.html#rate-card">Rate Card</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#contact">Contact</a>
+          <a class="keep" href="index.html#shop">Shop</a>
+          <a class="keep" href="for-electricians.html">For Electricians</a>
+          <a class="keep" href="homeowner-book.html">Homeowner Book</a>
+          <a class="keep" href="safety-check-gift.html">Safety Check Gift</a>
+          <a class="keep" href="stickers.html">Stickers</a>
+          <a class="keep" href="kids-book.html">Kids' Book</a>
+          <a class="keep" href="index.html#app">Use the App</a>
+          <a class="keep callbtn" href="tel:+14406235270">Call (440) 623-5270</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section>
+        <div class="wrap">
+          <div class="sec-head">
+            <div class="rule"></div>
+            <h1>Instant quote and booking</h1>
+            <p>Pick the work from the published prices, see an estimate, and send a booking request. The final price is confirmed on site. Labor only — you supply the device, or we supply it at cost plus a minimum 25%.</p>
+          </div>
+
+          <div class="quote-layout">
+            <div>
+              <h2>1. Pick the work</h2>
+              <p class="fine">Only services and prices already listed on this site are in the estimate. If a line has no listed number, it says Quote on visit.</p>
+              <div id="serviceList"></div>
+            </div>
+
+            <aside class="estimate-card" aria-labelledby="estimateHeading">
+              <h2 id="estimateHeading">Your estimate</h2>
+              <div class="amt" id="estimateOut" aria-live="polite">Pick a service to see an estimate.</div>
+              <ul id="estimateLines"></ul>
+              <p class="note">Starting prices stay starting prices until we see the house. The final price is confirmed on site. No dispatch fee.</p>
+              <div id="safetyPay" hidden>
+                <p>The Whole-House Safety Check is $90. You can pay that visit with the same card link used for the gift certificate.</p>
+                <a class="btn" id="safetyPayLink" href="https://buy.stripe.com/eVq8w0chY6xX2UU4v5ao802">Pay for the safety check — $90</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="booking">
+        <div class="wrap">
+          <div class="book-card">
+            <h2>2. Request the visit</h2>
+            <p class="fine">Fill this in, then send it by email or text. Your phone opens the message already addressed, with the quote summary attached. You hit send.</p>
+            <form id="bookForm" novalidate>
+              <div class="book-grid">
+                <label>Name
+                  <input id="qName" name="name" type="text" autocomplete="name" required />
+                </label>
+                <label>Phone
+                  <input id="qPhone" name="phone" type="tel" autocomplete="tel" required />
+                </label>
+                <label>Email
+                  <input id="qEmail" name="email" type="email" autocomplete="email" required />
+                </label>
+                <label>Address or city
+                  <input id="qAddress" name="address" type="text" autocomplete="street-address" required />
+                </label>
+                <label>Preferred date
+                  <input id="qDate" name="date" type="date" required />
+                </label>
+                <label>Time window
+                  <select id="qWindow" name="window" required>
+                    <option value="">Choose a window</option>
+                    <option>Morning</option>
+                    <option>Afternoon</option>
+                    <option>Flexible</option>
+                  </select>
+                </label>
+                <label class="full">Notes
+                  <textarea id="qNotes" name="notes" placeholder="What should we know before we come?"></textarea>
+                </label>
+                <label class="full">Quote summary
+                  <textarea id="quoteSummary" name="summary" readonly>No services selected yet.</textarea>
+                </label>
+              </div>
+              <div class="send-row">
+                <a class="btn" id="emailBtn" href="#booking" aria-disabled="true">Send by email</a>
+                <a class="btn ghost" id="smsBtn" href="#booking" aria-disabled="true">Send by text</a>
+              </div>
+              <p class="form-msg" id="formMsg" role="status" hidden></p>
+              <p class="fine">Email goes to DragansElectricalLLC@gmail.com. Text goes to (440) 623-5270. Nothing is stored on this site.</p>
+              <noscript>
+                <p>This quote page needs JavaScript. Call <a href="tel:+14406235270">(440) 623-5270</a> or email <a href="mailto:DragansElectricalLLC@gmail.com">DragansElectricalLLC@gmail.com</a>.</p>
+              </noscript>
+            </form>
+          </div>
+        </div>
+      </section>
+      <div class="estimate-bar" role="status">
+        <span>Estimate <strong id="estimateBarOut">—</strong></span>
+        <a href="#booking">Book the visit</a>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <img src="logo-electrical-cave-service.png" alt="" aria-hidden="true" />
+        <b>Electrical Cave Service LLC</b>
+        <span>North Royalton, Ohio</span>
+        <span>Residential electrical service</span>
+        <span><a href="index.html#services">Services</a></span>
+        <span>Dragan Milakara • Owner</span>
+        <span class="tag">Never a dark moment.</span>
+      </div>
+    </footer>
+    <script src="quote.js"></script>
+  </body>
+</html>
