@@ -278,6 +278,7 @@
       .faq { display: grid; gap: 14px; max-width: 820px; }
       .faq .ppoint h3 { text-transform: none; letter-spacing: 0; font-family: "Barlow", sans-serif; font-size: 1.08rem; font-weight: 700; }
     </style>
+    <link rel="stylesheet" href="checkout.css" />
   </head>
   <body>
     <header class="topbar">
@@ -291,6 +292,7 @@
           <a href="index.html#rate-card">Rate Card</a>
           <a href="index.html#about">About</a>
           <a href="index.html#contact">Contact</a>
+          <a class="keep" href="index.html#shop">Shop</a>
           <a class="keep" href="for-electricians.html">For Electricians</a>
           <a class="keep" href="homeowner-book.html">Homeowner Book</a>
           <a class="keep" href="safety-check-gift.html">Safety Check Gift</a>
@@ -312,9 +314,8 @@
           <div>
             <p><strong>Never a Dark Moment — The Homeowner's Electrical Book</strong> is the book that should have come with the house. It's written by a working residential electrician — Dragan Milakara, owner of Electrical Cave Service — in plain language, with no scare tactics and no filler. Part guide, part fill-in record book: the safety rules that actually matter, a written memory for your house's electrical system, the troubleshooting checklist to work <em>before</em> you pay for a service call, a first-month walk-through for new homeowners, and one electrician's real prices, printed where you can check any quote against them.</p>
             <p class="pack-price">$25 <small>· one payment · delivered by email after checkout · PDF + editable Word file</small></p>
-            <!-- STRIPE PAYMENT LINK: replace the href "#PAYMENT-LINK-PENDING" below with the live Stripe payment link URL when it is created. Do not change anything else in this anchor. -->
-            <p><a class="btn" href="https://buy.stripe.com/cNicN4bdU09z3YY3r1ao801">Get the book — $25</a></p>
-            <p style="color:var(--muted);font-size:.95rem;">Download it, print Chapter 2, and give your house the record it should have had all along.</p>
+            <p><a class="btn" href="#checkout">Buy Now — $25</a></p>
+            <p style="color:var(--muted);font-size:.95rem;">Print Chapter 2 and give the house the record it should have had all along.</p>
           </div>
         </div>
       </section>
@@ -382,8 +383,19 @@
             <div class="ppoint"><h3>A record instead of a guess</h3><p>The book turns the unknowns into a written record and a short checklist, so you spend money on electrical work when it's real work — and not a dollar before.</p></div>
             <div class="ppoint"><h3>No scare tactics</h3><p>No client stories, no filler. The safety rules, the record pages, the checklist, and the prices — written by the electrician who does the work.</p></div>
           </div>
-          <!-- STRIPE PAYMENT LINK: replace the href "#PAYMENT-LINK-PENDING" below with the live Stripe payment link URL when it is created. Do not change anything else in this anchor. -->
-          <p style="margin-top:26px;"><a class="btn" href="https://buy.stripe.com/cNicN4bdU09z3YY3r1ao801">Get the book — $25</a></p>
+        </div>
+      </section>
+
+      <!-- CHECKOUT -->
+      <section id="checkout" style="padding-top:0;">
+        <div class="wrap">
+          <div class="checkout" aria-label="Buy Never a Dark Moment, the homeowner's electrical book">
+            <h3>Never a Dark Moment — The Homeowner's Electrical Book</h3>
+            <p class="sub">Six chapters, sixteen pages. A PDF to read or print, and an editable Word file, delivered by email after checkout. Chapter 2 is the record that stays with the house.</p>
+            <p class="checkout-price">$25</p>
+            <a class="btn checkout-card is-soon" href="#checkout" data-stripe-product="homeownerBook" data-live-label="Buy Now — $25" data-soon-label="Buy Now — $25 (Checkout Opening Soon)" aria-disabled="true">Buy Now — $25 (Checkout Opening Soon)</a>
+            <p class="pay-fine" data-checkout-note>Card checkout opens as soon as the Stripe link is live.</p>
+          </div>
         </div>
       </section>
 
@@ -417,5 +429,6 @@
         <span class="tag">Never a dark moment.</span>
       </div>
     </footer>
+    <script src="checkout.js"></script>
   </body>
 </html>
